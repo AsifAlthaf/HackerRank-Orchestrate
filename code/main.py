@@ -19,7 +19,7 @@ from agent import Agent
 BANNER = """
 ╔══════════════════════════════════════════════════════════╗
 ║       HackerRank Orchestrate — Support Triage Agent      ║
-║       BM25 Retrieval  +  LLM Structured Generation       ║
+║   Hybrid BM25 + Semantic Retrieval + LLM Orchestration   ║
 ╚══════════════════════════════════════════════════════════╝
 """
 
@@ -27,7 +27,7 @@ def main():
     print(BANNER)
     start_time = time.time()
 
-    print("[1/3] Loading corpus and building BM25 indexes...")
+    print("[1/3] Loading corpus and building hybrid retriever (BM25 + semantic)...")
     retriever = Retriever(data_dir=Path(__file__).parent.parent / "data")
     print("[2/3] Initializing LLM Agent...")
     agent = Agent()
